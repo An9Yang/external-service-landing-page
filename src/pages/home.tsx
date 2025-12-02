@@ -1,40 +1,31 @@
 /**
- * Payzo 网站主页 - 100% 还原设计
- * 实现完整的 Payzo 金融科技网站布局和功能
+ * Payzo Landing Page
+ * Redesigned for a professional, streamlined look.
  */
 import { Header } from "@/components/header";
 import { HeroSection } from "@/components/hero-section";
 import { LogoCarousel } from "@/components/logo-carousel";
-import { ProductShowcase } from "@/components/product-showcase";
-import { StatsSection } from "@/components/stats-section";
-import { UseCases } from "@/components/use-cases";
+import { FeaturesSection } from "@/components/features-section";
 import { FinalCTA } from "@/components/final-cta";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* 导航栏 */}
+    <div className="min-h-screen bg-background font-sans antialiased selection:bg-primary/10">
+      {/* Navigation */}
       <Header />
 
-      {/* 主内容区域 */}
-      <main>
-        {/* Hero 区域 */}
+      <main className="overflow-hidden">
+        {/* Hero Section - Unchanged as requested */}
         <HeroSection />
 
-        {/* Logo 传送带 */}
+        {/* Social Proof - Trust Indicators */}
         <LogoCarousel />
 
-        {/* 产品展示区域 - 5个模板预览 */}
-        <ProductShowcase />
+        {/* Core Features - Simplified & Modernized */}
+        <FeaturesSection />
 
-        {/* 统计数据区域 */}
-        <StatsSection />
-
-        {/* Use Cases - 展示服务能力 */}
-        <UseCases />
-
-        {/* 最终 CTA 区域 */}
+        {/* Final Call to Action */}
         <FinalCTA />
       </main>
 

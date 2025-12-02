@@ -1,10 +1,11 @@
 /**
  * Step1 Header Component - Notion-inspired Minimal Design
  */
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { Menu, ChevronDown } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export function Header() {
@@ -21,42 +22,37 @@ export function Header() {
 
   return (
     <header className={cn(
-      "sticky top-0 z-50 transition-all duration-200 bg-background/80 backdrop-blur-md",
-      isScrolled && "border-b border-border"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-200",
+      isScrolled ? "bg-background/80 backdrop-blur-md border-b border-border/50" : "bg-transparent"
     )}>
       <div className="container-width">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2.5 group">
-            <div className="relative">
-              <div className="w-8 h-8 bg-foreground rounded-lg flex items-center justify-center">
-                <span className="text-background font-bold text-sm">S1</span>
-              </div>
-            </div>
-            <span className="text-lg font-semibold text-foreground">Step1</span>
+          <a href="/" className="group">
+            <Logo />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
-            <div className="flex items-center gap-6 text-sm">
-              <button className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors">
-                <span>Community</span>
-              </button>
-              <a href="#docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                Docs
+          <nav className="hidden md:flex items-center gap-8">
+            <div className="flex items-center gap-6 text-sm font-medium">
+              <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors">
+                Features
+              </a>
+              <a href="#showcase" className="text-muted-foreground hover:text-foreground transition-colors">
+                Showcase
               </a>
               <a href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">
-                Copilot Plan
+                Pricing
               </a>
             </div>
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" className="text-sm">
+            <Button variant="ghost" className="text-sm font-medium">
               Sign In
             </Button>
-            <Button className="bg-foreground text-background hover:bg-foreground/90 text-sm px-4">
+            <Button className="bg-foreground text-background hover:bg-foreground/90 text-sm font-medium px-5">
               Get Started
             </Button>
           </div>
@@ -71,25 +67,25 @@ export function Header() {
             <SheetContent side="right" className="w-[280px] bg-background">
               <nav className="flex flex-col gap-4 mt-8">
                 <a
-                  href="#community"
+                  href="#features"
                   className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Community
+                  Features
                 </a>
                 <a
-                  href="#docs"
+                  href="#showcase"
                   className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Docs
+                  Showcase
                 </a>
                 <a
                   href="#pricing"
                   className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Copilot Plan
+                  Pricing
                 </a>
                 <div className="border-t pt-4 mt-2 space-y-3">
                   <Button variant="outline" className="w-full text-sm">
