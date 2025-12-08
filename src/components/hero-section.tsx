@@ -5,6 +5,7 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Users, Zap, Shield, ArrowRight, Star } from "lucide-react";
 import { BrowserMockup } from "./browser-mockup";
+import { EditorMockup } from "./editor-mockup";
 import { ChromeCTA } from "./chrome-cta";
 import { Button } from "./ui/button";
 
@@ -107,28 +108,18 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Browser Mockup Container - Visual Anchor */}
+        {/* Editor Mockup - Visual Anchor */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
           className="mt-20 relative max-w-6xl mx-auto"
         >
-          <div className="relative rounded-2xl border border-border/40 bg-white/50 backdrop-blur-xl shadow-2xl overflow-hidden aspect-[16/9] md:aspect-[2/1]">
-            <div className="absolute inset-x-0 top-0 h-12 bg-white/80 border-b border-border/50 flex items-center px-4 space-x-2">
-              <div className="flex space-x-2">
-                <div className="w-3 h-3 rounded-full bg-rose-400/80" />
-                <div className="w-3 h-3 rounded-full bg-amber-400/80" />
-                <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
-              </div>
-              <div className="flex-1 max-w-2xl mx-auto h-8 bg-slate-100/50 rounded-lg flex items-center justify-center text-xs text-slate-400 font-medium">
-                step1.design/editor
-              </div>
-            </div>
-            <div className="absolute inset-0 top-12 bg-slate-50 flex items-center justify-center">
-              <span className="text-slate-300 font-bold text-4xl select-none">App Interface Preview</span>
-            </div>
-          </div>
+          {/* Glow Effects */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-20" />
+
+          {/* The Split Screen Editor */}
+          <EditorMockup />
         </motion.div>
       </div>
 
