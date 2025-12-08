@@ -23,30 +23,30 @@ export function EditorMockup() {
       let timeout: NodeJS.Timeout;
 
       const runSequence = async () => {
-         // 1. Start at BROWSE (0s)
+         // 1. Start at BROWSE (0s) - Duration 4.5s for Scroll Effect
          setPhase("browse");
          setEditorStep(0);
 
-         // 2. Move to HOVER (after 2s)
-         timeout = setTimeout(() => setPhase("hover"), 2000);
+         // 2. Move to HOVER (after 4.5s)
+         timeout = setTimeout(() => setPhase("hover"), 4500);
 
-         // 3. Click & SCAN (after 1.5s hover)
-         timeout = setTimeout(() => setPhase("scan"), 3500);
+         // 3. Click & SCAN (after 2s hover = 6.5s)
+         timeout = setTimeout(() => setPhase("scan"), 6500);
 
-         // 4. Open EDITOR (after 1.5s scan)
-         timeout = setTimeout(() => setPhase("editor"), 5000);
+         // 4. Open EDITOR (after 1.5s scan = 8s)
+         timeout = setTimeout(() => setPhase("editor"), 8000);
 
-         // 5. Editor Activity: User Types (after 1s in editor)
-         timeout = setTimeout(() => setEditorStep(1), 6000);
+         // 5. Editor Activity: User Types (after 1s in editor = 9s)
+         timeout = setTimeout(() => setEditorStep(1), 9000);
 
-         // 6. Editor Activity: AI Thinks (after 1.5s typing)
-         timeout = setTimeout(() => setEditorStep(2), 7500);
+         // 6. Editor Activity: AI Thinks (after 1.5s typing = 10.5s)
+         timeout = setTimeout(() => setEditorStep(2), 10500);
 
-         // 7. Editor Activity: Update (after 1.5s thinking)
-         timeout = setTimeout(() => setEditorStep(3), 9000);
+         // 7. Editor Activity: Update (after 1.5s thinking = 12s)
+         timeout = setTimeout(() => setEditorStep(3), 12000);
 
-         // 8. Reset (after 5s holding final state)
-         timeout = setTimeout(runSequence, 14000);
+         // 8. Reset (after 5s holding final state = 17s)
+         timeout = setTimeout(runSequence, 17000);
       };
 
       runSequence();
@@ -212,7 +212,6 @@ export function EditorMockup() {
             <div className="flex-1 relative flex flex-col bg-slate-200/50 overflow-hidden">
                {/* 
              Scanning Overlay (Visible during SCAN phase)
-             Creates a techy "Capture" effect 
            */}
                <AnimatePresence>
                   {phase === "scan" && (
@@ -235,63 +234,86 @@ export function EditorMockup() {
                   )}
                </AnimatePresence>
 
-               {/* The Website Content */}
-               <div className={cn(
-                  "w-full h-full bg-white relative overflow-hidden transition-all duration-700 ease-in-out flex flex-col",
-                  phase === "editor" ? "scale-[0.95] rounded-xl border border-slate-200 shadow-sm m-4" : ""
-               )}>
-                  {/* Fake Nav */}
-                  <div className="h-16 border-b border-slate-100 flex items-center px-8 justify-between shrink-0">
-                     <div className="font-bold text-xl tracking-tighter">Portfolio.</div>
-                     <div className="flex gap-6 text-sm font-medium text-slate-400">
-                        <span className="text-slate-900">Work</span>
-                        <span>About</span>
-                        <span>Contact</span>
+               {/* The Website Content - Animates Scroll during BROWSE */}
+               <motion.div
+                  className={cn(
+                     "w-full h-full bg-white relative overflow-hidden transition-all duration-700 ease-in-out flex flex-col origin-top",
+                     phase === "editor" ? "scale-[0.95] rounded-xl border border-slate-200 shadow-sm m-4" : ""
+                  )}
+               >
+                  {/* Scrollable Container */}
+                  <motion.div
+                     className="flex-1 flex flex-col"
+                     animate={{
+                        y: phase === "browse" ? [0, -120, -120, 0] : 0
+                     }}
+                     transition={{
+                        duration: 4,
+                        times: [0, 0.3, 0.7, 1], // Scroll down (30%), hold (40%), scroll up (30%)
+                        ease: "easeInOut"
+                     }}
+                  >
+                     {/* Fake Nav */}
+                     <div className="h-16 border-b border-slate-100 flex items-center px-8 justify-between shrink-0 bg-white z-10">
+                        <div className="font-bold text-xl tracking-tighter">Portfolio.</div>
+                        <div className="flex gap-6 text-sm font-medium text-slate-400">
+                           <span className="text-slate-900">Work</span>
+                           <span>About</span>
+                           <span>Contact</span>
+                        </div>
                      </div>
-                  </div>
 
-                  {/* Fake Hero */}
-                  <div className="flex-1 flex items-center justify-center p-8 bg-white">
-                     <div className="text-center max-w-2xl space-y-8">
-                        {/* Avatar */}
-                        <motion.div className="w-32 h-32 rounded-full mx-auto overflow-hidden bg-slate-100 border-4 border-white shadow-xl">
-                           <motion.img
-                              key={editorStep >= 3 ? "B" : "A"}
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              src={editorStep >= 3 ? "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" : "https://api.dicebear.com/7.x/avataaars/svg?seed=Template"}
-                              className="w-full h-full object-cover"
-                           />
-                        </motion.div>
+                     {/* Fake Hero */}
+                     <div className="shrink-0 flex items-center justify-center py-16 bg-white min-h-[400px]">
+                        <div className="text-center max-w-2xl space-y-8">
+                           {/* Avatar */}
+                           <motion.div className="w-32 h-32 rounded-full mx-auto overflow-hidden bg-slate-100 border-4 border-white shadow-xl">
+                              <motion.img
+                                 key={editorStep >= 3 ? "B" : "A"}
+                                 initial={{ opacity: 0 }}
+                                 animate={{ opacity: 1 }}
+                                 src={editorStep >= 3 ? "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" : "https://api.dicebear.com/7.x/avataaars/svg?seed=Template"}
+                                 className="w-full h-full object-cover"
+                              />
+                           </motion.div>
 
-                        {/* Text */}
-                        <div className="space-y-4">
-                           <h1 className="text-5xl font-bold text-slate-900 tracking-tight">
-                              <span className="block text-slate-400 text-lg font-medium mb-3 uppercase tracking-wider">Hello, I'm</span>
-                              <motion.span
-                                 key={editorStep >= 3 ? "name-B" : "name-A"}
-                                 initial={{ opacity: 0, y: 10 }}
-                                 animate={{ opacity: 1, y: 0 }}
+                           {/* Text */}
+                           <div className="space-y-4">
+                              <h1 className="text-5xl font-bold text-slate-900 tracking-tight">
+                                 <span className="block text-slate-400 text-lg font-medium mb-3 uppercase tracking-wider">Hello, I'm</span>
+                                 <motion.span
+                                    key={editorStep >= 3 ? "name-B" : "name-A"}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                 >
+                                    {editorStep >= 3 ? "Sarah Chen" : "Alex Morgan"}
+                                 </motion.span>
+                              </h1>
+                              <motion.p
+                                 key={editorStep >= 3 ? "role-B" : "role-A"}
+                                 initial={{ opacity: 0 }}
+                                 animate={{ opacity: 1 }}
+                                 className="text-xl text-slate-500 font-light"
                               >
-                                 {editorStep >= 3 ? "Sarah Chen" : "Alex Morgan"}
-                              </motion.span>
-                           </h1>
-                           <motion.p
-                              key={editorStep >= 3 ? "role-B" : "role-A"}
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              className="text-xl text-slate-500 font-light"
-                           >
-                              {editorStep >= 3 ? "Product Designer based in San Francisco." : "Creative Director based in New York."}
-                           </motion.p>
-                        </div>
+                                 {editorStep >= 3 ? "Product Designer based in San Francisco." : "Creative Director based in New York."}
+                              </motion.p>
+                           </div>
 
-                        <div className="pt-8 flex justify-center gap-4">
-                           <div className="h-12 px-8 bg-slate-900 text-white rounded-full flex items-center font-medium shadow-lg shadow-slate-200">View Work</div>
+                           <div className="pt-8 flex justify-center gap-4">
+                              <div className="h-12 px-8 bg-slate-900 text-white rounded-full flex items-center font-medium shadow-lg shadow-slate-200">View Work</div>
+                           </div>
                         </div>
                      </div>
-                  </div>
-               </div>
+
+                     {/* Fake Content Below (For Scroll Effect) */}
+                     <div className="border-t border-slate-100 bg-slate-50/50 p-8 grid grid-cols-2 gap-4 opacity-50">
+                        <div className="aspect-[4/3] bg-white rounded-lg border border-slate-200" />
+                        <div className="aspect-[4/3] bg-white rounded-lg border border-slate-200" />
+                        <div className="aspect-[4/3] bg-white rounded-lg border border-slate-200" />
+                        <div className="aspect-[4/3] bg-white rounded-lg border border-slate-200" />
+                     </div>
+                  </motion.div>
+               </motion.div>
             </div>
 
             {/* 
