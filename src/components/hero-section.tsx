@@ -1,17 +1,17 @@
 /**
- * Step1 Hero Section - 新设计
- * 核心信息：Clone any website. Make it yours.
- * 展示浏览器窗口动画演示复制流程
+ * Step1 Hero Section - Refined Design
+ * Clean, high-impact introduction with refined typography and subtle mesh gradients.
  */
 import { motion } from "framer-motion";
-import { ChevronDown, Users, Zap, Shield } from "lucide-react";
+import { ChevronDown, Users, Zap, Shield, ArrowRight } from "lucide-react";
 import { BrowserMockup } from "./browser-mockup";
 import { ChromeCTA } from "./chrome-cta";
+import { Button } from "./ui/button";
 
 const stats = [
-  { icon: Users, value: "2,000+", label: "用户" },
-  { icon: Zap, value: "10秒", label: "复制速度" },
-  { icon: Shield, value: "100%", label: "样式还原" }
+  { icon: Users, value: "2,000+", label: "Active Users" },
+  { icon: Zap, value: "10s", label: "Copy Speed" },
+  { icon: Shield, value: "100%", label: "Pixel Perfect" }
 ];
 
 export function HeroSection() {
@@ -23,113 +23,113 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-background overflow-hidden">
-      {/* 背景装饰 */}
-      <div className="absolute inset-0 bg-dot-pattern opacity-[0.3]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-violet-50/50 via-background to-background pointer-events-none" />
+    <section className="relative min-h-screen flex items-center justify-center bg-background overflow-hidden pt-20">
+      {/* Refined Background Mesh Gradient */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] mix-blend-multiply animate-pulse" />
+        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] mix-blend-multiply" />
+        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-500/5 rounded-full blur-[100px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+      </div>
 
-      {/* 左上角装饰光晕 */}
-      <div className="absolute -top-40 -left-40 w-80 h-80 bg-violet-200/30 rounded-full blur-3xl" />
-      <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-fuchsia-200/20 rounded-full blur-3xl" />
-
-      <div className="container-width relative z-10 pt-24 pb-16 lg:pt-32 lg:pb-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* 左侧：文案和 CTA */}
+      <div className="container-width relative z-10 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Content Left */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center lg:text-left"
+            className="text-center lg:text-left space-y-8"
           >
-            {/* 标签 */}
+            {/* Badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-violet-100 rounded-full mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-secondary-foreground border border-border/50 shadow-sm mx-auto lg:mx-0 cursor-default"
             >
-              <div className="w-2 h-2 bg-violet-500 rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-violet-700">Chrome 插件现已上线</span>
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+              <span className="text-xs font-medium tracking-wide">Version 2.0 is live</span>
             </motion.div>
 
-            {/* 主标题 */}
+            {/* Heading */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6"
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1]"
             >
-              <span className="text-foreground">Clone any website.</span>
-              <br />
-              <span className="bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
-                Make it yours.
-              </span>
+              Clone any website. <br className="hidden lg:block" />
+              <span className="text-gradient">Make it yours.</span>
             </motion.h1>
 
-            {/* 副标题 */}
+            {/* Description */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8"
+              className="text-xl text-muted-foreground w-full max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light"
             >
-              发现喜欢的网站设计？安装我们的 Chrome 插件，一键复制整个页面。
-              然后通过 AI 对话，轻松替换成你自己的内容。
+              The ultimate tool for developers and designers. Install our Chrome extension, copy any layout instantly, and edit with AI.
             </motion.p>
 
-            {/* CTA 按钮 */}
+            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="flex justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
             >
               <ChromeCTA />
+              <Button size="lg" variant="ghost" className="h-14 px-8 rounded-2xl text-base hover:bg-secondary/50 group">
+                View Demo <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Button>
             </motion.div>
 
-            {/* 数据统计 */}
+            {/* Stats */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex items-center justify-center lg:justify-start gap-8 mt-10 pt-10 border-t border-border/40"
+              className="grid grid-cols-3 gap-8 pt-8 border-t border-border/50 max-w-md mx-auto lg:mx-0"
             >
-              {stats.map((stat, index) => (
-                <div key={stat.label} className="flex items-center gap-2">
-                  <stat.icon className="w-5 h-5 text-violet-500" />
-                  <div>
-                    <div className="text-lg font-bold text-foreground">{stat.value}</div>
-                    <div className="text-xs text-muted-foreground">{stat.label}</div>
-                  </div>
+              {stats.map((stat) => (
+                <div key={stat.label} className="text-center lg:text-left space-y-1">
+                  <div className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</div>
+                  <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{stat.label}</div>
                 </div>
               ))}
             </motion.div>
           </motion.div>
 
-          {/* 右侧：浏览器模拟动画 */}
+          {/* Feature Preview Right */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="relative"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+            className="relative perspective-1000"
           >
-            <BrowserMockup autoPlay className="w-full max-w-2xl mx-auto" />
+            <div className="relative z-10 transform transition-transform hover:scale-[1.02] duration-500">
+              <div className="absolute -inset-1 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur-lg opacity-30 animate-pulse" />
+              <BrowserMockup autoPlay className="w-full shadow-2xl rounded-xl border border-border/50 bg-background/80 backdrop-blur-sm" />
+            </div>
+
+            {/* Decorative Elements around visual */}
+            <div className="absolute -top-12 -right-12 w-24 h-24 bg-yellow-400/20 rounded-full blur-2xl" />
+            <div className="absolute -bottom-12 -left-12 w-32 h-32 bg-primary/20 rounded-full blur-2xl" />
           </motion.div>
         </div>
       </div>
 
-      {/* 滚动指示器 */}
+      {/* Scroll Indicator */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
+        animate={{ opacity: 1, y: [0, 10, 0] }}
+        transition={{ delay: 1.5, duration: 2, repeat: Infinity }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer z-20"
         onClick={scrollToHowItWorks}
       >
-        <div className="flex flex-col items-center gap-2 text-muted-foreground/40 hover:text-foreground/60 transition-colors">
-          <span className="text-xs uppercase tracking-widest font-medium">了解更多</span>
-          <ChevronDown className="w-5 h-5 animate-bounce" />
-        </div>
+        <ChevronDown className="w-6 h-6 text-muted-foreground hover:text-primary transition-colors" />
       </motion.div>
     </section>
   );

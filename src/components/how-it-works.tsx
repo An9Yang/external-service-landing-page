@@ -1,37 +1,37 @@
 /**
- * HowItWorks - 三步流程展示组件
- * 展示：发现 → 复制 → 编辑 的完整流程
+ * HowItWorks - Service Workflow
+ * Flow: Discover -> Copy -> Edit
  */
 import { motion } from "framer-motion";
 import { Search, MousePointerClick, MessageSquare, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const steps = [
   {
     number: "01",
     icon: Search,
-    title: "发现模板",
-    description: "在 Webflow、Framer、Awwwards 等网站找到你喜欢的设计",
-    color: "from-rose-500 to-orange-500",
-    bgColor: "bg-rose-50",
+    title: "Discover Templates",
+    description: "Find a design you love on Webflow, Framer, Awwwards, or any live website.",
+    color: "bg-red-500/10 text-red-600",
     illustration: (
-      <div className="relative h-32 bg-gradient-to-br from-gray-50 to-white rounded-lg border border-border/40 p-3 overflow-hidden">
-        {/* 模拟搜索结果 */}
+      <div className="relative h-40 bg-white rounded-xl border border-border/40 p-3 overflow-hidden shadow-sm">
+        {/* Mock Search UI */}
         <div className="flex items-center gap-2 mb-3">
-          <div className="w-full h-6 bg-gray-100 rounded-lg flex items-center px-2">
-            <Search className="w-3 h-3 text-gray-400" />
-            <span className="ml-1 text-[10px] text-gray-400">portfolio templates</span>
+          <div className="w-full h-8 bg-secondary/50 rounded-lg flex items-center px-3">
+            <Search className="w-3.5 h-3.5 text-muted-foreground" />
+            <span className="ml-2 text-xs text-muted-foreground/50">portfolio landing page</span>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[1, 2, 3].map((i) => (
-            <div key={i} className={`h-16 rounded-md ${i === 2 ? "ring-2 ring-violet-500 bg-violet-50" : "bg-gray-100"}`} />
+            <div key={i} className={`h-24 rounded-lg bg-secondary/30 ${i === 2 ? "ring-2 ring-primary/20 bg-primary/5" : ""}`} />
           ))}
         </div>
-        {/* 选中高亮 */}
+        {/* Highlight Effect */}
         <motion.div
           animate={{ scale: [1, 1.02, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute top-[52px] left-[calc(33.33%+8px)] w-[calc(33.33%-8px)] h-16 border-2 border-violet-500 rounded-md pointer-events-none"
+          className="absolute top-[56px] left-[calc(33.33%+8px)] w-[calc(33.33%-8px)] h-24 border-2 border-primary rounded-lg pointer-events-none"
         />
       </div>
     )
@@ -39,42 +39,42 @@ const steps = [
   {
     number: "02",
     icon: MousePointerClick,
-    title: "一键复制",
-    description: "点击浏览器中的 Step1 插件按钮，整个页面瞬间复制",
-    color: "from-violet-500 to-purple-500",
-    bgColor: "bg-violet-50",
+    title: "One-Click Copy",
+    description: "Click the Step1 extension button. The entire page structure is cloned instantly.",
+    color: "bg-primary/10 text-primary",
     illustration: (
-      <div className="relative h-32 bg-gradient-to-br from-gray-50 to-white rounded-lg border border-border/40 p-3 overflow-hidden">
-        {/* 模拟浏览器 */}
-        <div className="flex items-center gap-1.5 mb-2">
-          <div className="flex gap-1">
-            <div className="w-2 h-2 rounded-full bg-red-400" />
-            <div className="w-2 h-2 rounded-full bg-yellow-400" />
-            <div className="w-2 h-2 rounded-full bg-green-400" />
+      <div className="relative h-40 bg-white rounded-xl border border-border/40 p-3 overflow-hidden shadow-sm">
+        {/* Browser Mockup */}
+        <div className="flex items-center gap-1.5 mb-3">
+          <div className="flex gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-border" />
+            <div className="w-2.5 h-2.5 rounded-full bg-border" />
+            <div className="w-2.5 h-2.5 rounded-full bg-border" />
           </div>
-          <div className="flex-1 h-4 bg-gray-100 rounded mx-2" />
-          {/* 插件按钮 */}
+          <div className="flex-1 h-6 bg-secondary/50 rounded-md mx-2" />
+          {/* Extension Icon */}
           <motion.div
-            animate={{ scale: [1, 1.3, 1], backgroundColor: ["#E5E7EB", "#7C3AED", "#E5E7EB"] }}
+            animate={{ scale: [1, 1.1, 1], backgroundColor: ["#f3f4f6", "#7c3aed", "#f3f4f6"], color: ["#6b7280", "#ffffff", "#6b7280"] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="w-5 h-5 rounded bg-gray-200 flex items-center justify-center"
+            className="w-6 h-6 rounded-md bg-secondary flex items-center justify-center text-muted-foreground"
           >
-            <div className="w-2.5 h-2.5 border-2 border-current rounded-sm" />
+            <div className="w-3 h-3 border-2 border-current rounded-[2px]" />
           </motion.div>
         </div>
-        {/* 页面内容 */}
-        <div className="space-y-1.5">
-          <div className="w-3/4 h-3 bg-gray-200 rounded" />
-          <div className="w-full h-2 bg-gray-100 rounded" />
-          <div className="w-5/6 h-2 bg-gray-100 rounded" />
+        {/* Page Skeleton */}
+        <div className="space-y-2">
+          <div className="w-3/4 h-8 bg-secondary/50 rounded-lg" />
+          <div className="w-full h-16 bg-secondary/30 rounded-lg" />
         </div>
-        {/* 复制动画 */}
+        {/* Copy Status */}
         <motion.div
-          animate={{ opacity: [0, 1, 0], y: [-10, 0, -10] }}
+          animate={{ opacity: [0, 1, 0], y: [10, 0, -10] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-violet-500 text-white text-[10px] px-2 py-1 rounded-full font-medium"
+          className="absolute inset-0 flex items-center justify-center backdrop-blur-[1px]"
         >
-          Copying...
+          <div className="bg-foreground text-background text-xs px-3 py-1.5 rounded-full font-medium shadow-xl">
+            Copied!
+          </div>
         </motion.div>
       </div>
     )
@@ -82,49 +82,41 @@ const steps = [
   {
     number: "03",
     icon: MessageSquare,
-    title: "对话编辑",
-    description: "在 Step1 编辑器中，用自然语言替换内容：\"把名字改成...\"",
-    color: "from-emerald-500 to-teal-500",
-    bgColor: "bg-emerald-50",
+    title: "Conversational Edit",
+    description: "Use natural language in Step1 editor to customize content: 'Change name to...'",
+    color: "bg-emerald-500/10 text-emerald-600",
     illustration: (
-      <div className="relative h-32 bg-gradient-to-br from-gray-50 to-white rounded-lg border border-border/40 overflow-hidden">
-        {/* 模拟编辑器 */}
-        <div className="flex h-full">
-          {/* 对话区 */}
-          <div className="w-2/5 border-r border-border/40 p-2 bg-gray-50/50">
+      <div className="relative h-40 bg-white rounded-xl border border-border/40 overflow-hidden shadow-sm flex">
+        {/* Chat UI */}
+        <div className="w-2/5 border-r border-border/40 p-2.5 bg-secondary/20 flex flex-col justify-end gap-2">
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5 }}
+            className="bg-primary text-primary-foreground text-[8px] p-2 rounded-lg rounded-br-none shadow-sm"
+          >
+            Update photo
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ delay: 1 }}
+            className="bg-white text-[8px] p-2 rounded-lg rounded-bl-none ml-auto border border-border/50 shadow-sm"
+          >
+            Done ✓
+          </motion.div>
+        </div>
+        {/* Preview UI */}
+        <div className="flex-1 p-3 flex flex-col justify-center gap-2">
+          <div className="flex items-center gap-3">
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="bg-violet-500 text-white text-[8px] p-1.5 rounded-md rounded-br-none mb-1.5 ml-2"
-            >
-              把头像换成这张
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5, duration: 0.5 }}
-              className="bg-white text-[8px] p-1.5 rounded-md rounded-bl-none mr-2 border border-border/60"
-            >
-              <span className="text-emerald-500">✓</span> 已更新头像
-            </motion.div>
-          </div>
-          {/* 预览区 */}
-          <div className="flex-1 p-2">
-            <div className="flex items-center gap-1.5 mb-2">
-              <motion.div
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ delay: 1.8, duration: 0.3, repeat: Infinity, repeatDelay: 5 }}
-                className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-400 to-fuchsia-400"
-              />
-              <div className="space-y-1">
-                <div className="w-12 h-2 bg-gray-200 rounded" />
-                <div className="w-8 h-1.5 bg-gray-100 rounded" />
-              </div>
-            </div>
-            <div className="space-y-1">
-              <div className="w-full h-1.5 bg-gray-100 rounded" />
-              <div className="w-3/4 h-1.5 bg-gray-100 rounded" />
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 0.5, delay: 1 }}
+              className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-indigo-400"
+            />
+            <div className="space-y-1.5 flex-1">
+              <div className="h-2 w-2/3 bg-secondary rounded" />
+              <div className="h-1.5 w-1/2 bg-secondary/50 rounded" />
             </div>
           </div>
         </div>
@@ -135,26 +127,26 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 lg:py-32 bg-background">
+    <section id="how-it-works" className="py-24 lg:py-32 bg-background flex flex-col items-center">
       <div className="container-width">
-        {/* 标题 */}
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-20 max-w-2xl mx-auto"
         >
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-            如何使用 Step1
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+            How Step1 Works
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            只需三步，将任意网站变成你的专属页面
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Three simple steps to transform any website into your own personal page.
           </p>
         </motion.div>
 
-        {/* 三步流程 */}
-        <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+        {/* Steps Grid */}
+        <div className="grid md:grid-cols-3 gap-8 lg:gap-12 relative">
+
           {steps.map((step, index) => (
             <motion.div
               key={step.number}
@@ -162,69 +154,51 @@ export function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="relative"
+              className="group relative z-10"
             >
-              {/* 连接线 */}
+              {/* Connector Line (Desktop) */}
               {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-20 left-full w-full z-0">
-                  <div className="flex items-center justify-center h-0.5">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "80%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: 0.5 + index * 0.2 }}
-                      className="h-full bg-gradient-to-r from-border to-border/0"
-                    />
-                    <ArrowRight className="w-4 h-4 text-muted-foreground/30 -ml-2" />
-                  </div>
+                <div className="hidden md:block absolute top-[2.5rem] left-[calc(100%-1rem)] w-[calc(100%+2rem)] -z-10">
+                  <div className="h-[1px] w-full bg-gradient-to-r from-border/50 via-border to-border/50" />
                 </div>
               )}
 
-              {/* 卡片 */}
-              <div className="relative bg-white rounded-2xl border border-border/60 p-6 hover:shadow-lg transition-shadow duration-300">
-                {/* 步骤编号 */}
-                <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br ${step.color} text-white font-bold text-sm mb-4`}>
-                  {step.number}
-                </div>
-
-                {/* 图标和标题 */}
-                <div className="flex items-center gap-3 mb-3">
-                  <div className={`w-10 h-10 rounded-lg ${step.bgColor} flex items-center justify-center`}>
-                    <step.icon className="w-5 h-5 text-foreground" />
+              <div className="bg-background rounded-2xl p-2 transition-all duration-300">
+                <div className="mb-6 relative">
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-lg mb-6 border border-border/50 shadow-sm ${step.color} bg-white`}>
+                    {step.number}
                   </div>
-                  <h3 className="text-xl font-semibold">{step.title}</h3>
+                  <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6 min-h-[3rem]">
+                    {step.description}
+                  </p>
                 </div>
 
-                {/* 描述 */}
-                <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                  {step.description}
-                </p>
-
-                {/* 插图 */}
-                {step.illustration}
+                {/* Illustration Card */}
+                <div className="transform transition-transform duration-300 group-hover:-translate-y-1">
+                  {step.illustration}
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
 
-        {/* 底部 CTA */}
+        {/* Bottom CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-center mt-16"
+          className="text-center mt-20"
         >
-          <p className="text-muted-foreground mb-4">
-            准备好开始了吗？
-          </p>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 text-violet-600 font-medium hover:text-violet-700 transition-colors"
-          >
-            安装 Chrome 插件开始使用
-            <ArrowRight className="w-4 h-4" />
-          </a>
+          <Button variant="link" className="text-primary text-base h-auto p-0 hover:no-underline group">
+            <span className="border-b border-primary/30 group-hover:border-primary transition-colors pb-0.5">
+              Install Chrome Extension to Start
+            </span>
+            <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+          </Button>
         </motion.div>
       </div>
     </section>
