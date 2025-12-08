@@ -140,10 +140,10 @@ export function EditorMockup() {
                   >
                      <motion.div
                         className={cn(
-                           "w-5 h-5 rounded flex items-center justify-center transition-all duration-300",
+                           "w-5 h-5 rounded flex items-center justify-center transition-all duration-300 p-0.5",
                            phase === "scan" || isEditorVisible
-                              ? "bg-blue-600 text-white shadow-md shadow-blue-500/30"
-                              : "bg-slate-100 text-slate-400 border border-slate-200"
+                              ? "bg-white shadow-md shadow-blue-500/30 ring-2 ring-blue-600"
+                              : "bg-white border border-slate-200"
                         )}
                         animate={{
                            boxShadow: phase === "trigger"
@@ -152,7 +152,11 @@ export function EditorMockup() {
                         }}
                         transition={{ duration: 1.5, repeat: phase === "trigger" ? Infinity : 0 }}
                      >
-                        <span className="font-bold text-[10px]">S1</span>
+                        <img
+                           src="/step1-logo.png"
+                           alt="Step1"
+                           className="w-full h-full object-contain"
+                        />
                      </motion.div>
                   </motion.div>
 

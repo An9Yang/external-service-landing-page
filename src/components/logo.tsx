@@ -22,15 +22,10 @@ export function Logo({ className, size = "md", withText = true }: LogoProps) {
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
       <div className={cn(
-        "relative flex items-center justify-center font-bold text-background bg-foreground rounded shadow-sm select-none overflow-hidden",
+        "relative flex items-center justify-center bg-white rounded shadow-sm select-none overflow-hidden p-1.5 border border-slate-200",
         sizeClasses[size]
       )}>
-        <span className="relative z-10">S1</span>
-        
-        {/* Cube-like effects */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 border border-white/10 rounded pointer-events-none" />
-        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-white/5 rotate-45 pointer-events-none" />
+        <img src="/step1-logo.png" alt="Step1" className="w-full h-full object-contain" />
       </div>
       
       {withText && (
