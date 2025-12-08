@@ -169,15 +169,15 @@ export function EditorMockup() {
                            exit={{ opacity: 0, y: 5, scale: 0.95 }}
                            className="absolute top-full right-0 mt-3 z-50 origin-top-right"
                         >
-                           <div className="bg-slate-900 text-white py-2.5 px-4 rounded-xl shadow-2xl relative">
-                              <div className="absolute -top-1.5 right-4 w-3 h-3 bg-slate-900 rotate-45" />
-                              <div className="flex items-center gap-3">
-                                 <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center">
-                                    <Zap className="w-4 h-4" />
+                           <div className="bg-slate-900 text-white py-4 px-5 rounded-2xl shadow-2xl relative min-w-[220px]">
+                              <div className="absolute -top-1.5 right-5 w-3 h-3 bg-slate-900 rotate-45" />
+                              <div className="flex items-center gap-4">
+                                 <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
+                                    <Zap className="w-5 h-5" />
                                  </div>
-                                 <div>
-                                    <div className="font-semibold text-sm">Clone this page</div>
-                                    <div className="text-xs text-slate-400">Make it yours in seconds</div>
+                                 <div className="space-y-0.5">
+                                    <div className="font-semibold text-base whitespace-nowrap">Clone this page</div>
+                                    <div className="text-sm text-slate-400 whitespace-nowrap">Make it yours in seconds</div>
                                  </div>
                               </div>
                            </div>
